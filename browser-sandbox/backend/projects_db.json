@@ -1,0 +1,25 @@
+{
+  "projects": [
+    {
+      "_id": "b4547733-8967-4442-b2e1-38f912fc9613",
+      "name": "g4y",
+      "description": "Boilerplate project for developing and testing API endpoints",
+      "template": "express",
+      "files": {
+        "index.js": {
+          "content": "const express = require('express');\nconst app = express();\nconst PORT = 3000;\n\napp.use(express.json());\n\n// Users mock database\nconst users = [\n  { id: 1, name: 'Alice Smith', role: 'Software Architect' },\n  { id: 2, name: 'Bob Jones', role: 'Full Stack Engineer' }\n];\n\n// Root Router\napp.get('/', (req, res) => {\n  console.log('GET request received on / root endpoint');\n  res.json({\n    status: 'online',\n    platform: 'Sandbox API Engine',\n    uptime: process.uptime(),\n    documentation: '/api/users'\n  });\n});\n\n// Users Router\napp.get('/api/users', (req, res) => {\n  console.log('GET request received on /api/users');\n  res.json(users);\n});\n\n// Create User\napp.post('/api/users', (req, res) => {\n  const { name, role } = req.body;\n  if (!name || !role) {\n    return res.status(400).json({ error: 'Name and Role are required fields' });\n  }\n  const newUser = { id: users.length + 1, name, role };\n  users.push(newUser);\n  console.log('Created user:', newUser);\n  res.status(201).json(newUser);\n});\n\napp.listen(PORT, () => {\n  console.log('Express application sandbox listening on port ' + PORT);\n});\n",
+          "isFolder": false
+        },
+        "package.json": {
+          "content": "{\n  \"name\": \"express-server-starter\",\n  \"dependencies\": {\n    \"express\": \"^4.19.2\"\n  }\n}",
+          "isFolder": false
+        }
+      },
+      "dependencies": [
+        "express"
+      ],
+      "createdAt": "2026-05-22T08:58:58.232Z",
+      "updatedAt": "2026-05-22T08:58:58.232Z"
+    }
+  ]
+}
